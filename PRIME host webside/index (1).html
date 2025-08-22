@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRIME CLOUD</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a0a2e 50%, #16213e 100%);
+            min-height: 100vh;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Animated background stars */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+                radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+                radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,0.6), transparent),
+                radial-gradient(2px 2px at 160px 30px, #fff, transparent);
+            background-repeat: repeat;
+            background-size: 200px 100px;
+            animation: sparkle 3s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes sparkle {
+            from { transform: translateY(0); }
+            to { transform: translateY(-100px); }
+        }
+
+        .container {
+            text-align: center;
+            z-index: 2;
+            position: relative;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .logo {
+            max-width: 300px;
+            width: 100%;
+            height: auto;
+            margin-bottom: 30px;
+            filter: drop-shadow(0 0 20px rgba(0, 255, 255, 0.3));
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 30px rgba(0, 255, 255, 0.5));
+        }
+
+        .title {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 40px;
+            background: linear-gradient(45deg, #00ffff, #0080ff, #00ffff);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+            letter-spacing: 2px;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            text-decoration: none;
+            color: #ffffff;
+            background: linear-gradient(45deg, rgba(0, 255, 255, 0.1), rgba(0, 128, 255, 0.1));
+            border: 2px solid #00ffff;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            min-width: 160px;
+            box-shadow: 0 4px 15px rgba(0, 255, 255, 0.2);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 255, 255, 0.4);
+            border-color: #00ffff;
+            background: linear-gradient(45deg, rgba(0, 255, 255, 0.2), rgba(0, 128, 255, 0.2));
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Discord button specific styling */
+        .btn-discord:hover {
+            border-color: #5865f2;
+            box-shadow: 0 8px 25px rgba(88, 101, 242, 0.4);
+        }
+
+        /* YouTube button specific styling */
+        .btn-youtube:hover {
+            border-color: #ff0000;
+            box-shadow: 0 8px 25px rgba(255, 0, 0, 0.4);
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+                margin-bottom: 30px;
+            }
+
+            .logo {
+                max-width: 250px;
+                margin-bottom: 20px;
+            }
+
+            .buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .btn {
+                width: 80%;
+                max-width: 250px;
+            }
+
+            .banner {
+                width: 150px;
+                height: 150px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .title {
+                font-size: 2rem;
+                letter-spacing: 1px;
+            }
+
+            .logo {
+                max-width: 200px;
+            }
+
+            .btn {
+                padding: 12px 25px;
+                font-size: 1rem;
+                width: 90%;
+            }
+
+            .banner {
+                width: 120px;
+                height: 120px;
+            }
+        }
+
+        /* Animated banner styling */
+        .banner {
+            margin-top: 40px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            opacity: 0.8;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            object-fit: cover;
+            border: 3px solid rgba(0, 255, 255, 0.3);
+        }
+
+        .banner:hover {
+            opacity: 1;
+            transform: scale(1.1);
+            border-color: rgba(0, 255, 255, 0.6);
+        }
+
+        /* VPS Plans Section */
+        .plans-section {
+            margin-top: 60px;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .plan-card {
+            background: linear-gradient(145deg, rgba(0, 255, 255, 0.1), rgba(0, 128, 255, 0.1));
+            border: 2px solid rgba(0, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: left;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 255, 255, 0.6);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.2);
+        }
+
+        .plan-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #00ffff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .plan-specs {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .plan-spec {
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        .plan-invite {
+            background: rgba(0, 255, 255, 0.2);
+            border: 1px solid rgba(0, 255, 255, 0.4);
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #00ffff;
+        }
+
+        .tier-icon {
+            width: 20px;
+            height: 20px;
+            display: inline-block;
+        }
+
+        .emoji {
+            font-style: normal;
+            margin-right: 5px;
+        }
+
+        .plans-header {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00ffff, #0080ff, #00ffff);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease-in-out infinite;
+            margin-bottom: 10px;
+        }
+
+        .notice {
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px;
+            background: linear-gradient(45deg, rgba(255, 0, 0, 0.1), rgba(255, 100, 100, 0.1));
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            border-radius: 8px;
+            color: #ff6666;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .plans-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .plan-card {
+                padding: 15px;
+            }
+            
+            .plans-header {
+                font-size: 2rem;
+            }
+        }
+
+        /* Additional glow effect for the entire container */
+        .container::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 120%;
+            height: 120%;
+            background: radial-gradient(ellipse at center, rgba(0, 255, 255, 0.1) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="attached_assets/logo_1755876059601.png" alt="PRIME CLOUD Logo" class="logo">
+        
+        <h1 class="title">PRIME CLOUD</h1>
+        
+        <div class="buttons">
+            <a href="https://discord.gg/bAGeT5c3" target="_blank" class="btn btn-discord">Join Discord</a>
+            <a href="YOUR_YOUTUBE_LINK" target="_blank" class="btn btn-youtube">Join YouTube</a>
+        </div>
+        
+        <img src="attached_assets/standard_1_1755877271750.gif" alt="Animated Banner" class="banner">
+        
+        <div class="plans-section">
+            <h2 class="plans-header">VPS HOSTING PLANS</h2>
+            
+            <div class="plans-grid">
+                <div class="plan-card">
+                    <h3 class="plan-title">🪨 Starter Plan</h3>
+                    <div class="plan-specs">
+                        <div class="plan-spec">• <span class="emoji">💻</span> CPU: AMD EPYC 5800</div>
+                        <div class="plan-spec">• <span class="emoji">🧠</span> RAM: 8 GB DDR4</div>
+                        <div class="plan-spec">• <span class="emoji">💾</span> DISK: 30 GB NVMe SSD</div>
+                        <div class="plan-spec">• <span class="emoji">⏳</span> UPTIME: 87%</div>
+                    </div>
+                    <div class="plan-invite">
+                        8 Invite VPS → Claim VPS
+                    </div>
+                </div>
+                
+                <div class="plan-card">
+                    <h3 class="plan-title">🔩 Basic Plan</h3>
+                    <div class="plan-specs">
+                        <div class="plan-spec">• <span class="emoji">💻</span> CPU: AMD EPYC 7800</div>
+                        <div class="plan-spec">• <span class="emoji">🧠</span> RAM: 16 GB DDR4</div>
+                        <div class="plan-spec">• <span class="emoji">💾</span> DISK: 100 GB NVMe SSD</div>
+                        <div class="plan-spec">• <span class="emoji">⏳</span> UPTIME: 90%</div>
+                    </div>
+                    <div class="plan-invite">
+                        14 Invite VPS → Claim VPS
+                    </div>
+                </div>
+                
+                <div class="plan-card">
+                    <h3 class="plan-title">⭐ Prime Ultimate Plan</h3>
+                    <div class="plan-specs">
+                        <div class="plan-spec">• <span class="emoji">💻</span> CPU: AMD Ryzen 9 7600</div>
+                        <div class="plan-spec">• <span class="emoji">🧠</span> RAM: 64 GB DDR4</div>
+                        <div class="plan-spec">• <span class="emoji">💾</span> DISK: 313 GB NVMe Gen 5 SSD</div>
+                        <div class="plan-spec">• <span class="emoji">⏳</span> UPTIME: 99.99%</div>
+                    </div>
+                    <div class="plan-invite">
+                        18 Invite VPS → Claim VPS
+                    </div>
+                </div>
+                
+                <div class="plan-card">
+                    <h3 class="plan-title">💎 Prime Ultimate+ Plan</h3>
+                    <div class="plan-specs">
+                        <div class="plan-spec">• <span class="emoji">💻</span> CPU: AMD Ryzen 9 7600</div>
+                        <div class="plan-spec">• <span class="emoji">🧠</span> RAM: ♾️ GB DDR4</div>
+                        <div class="plan-spec">• <span class="emoji">💾</span> DISK: ♾️ GB NVMe Gen 5 SSD</div>
+                        <div class="plan-spec">• <span class="emoji">⏳</span> UPTIME: 100%</div>
+                    </div>
+                    <div class="plan-invite">
+                        50 Invite VPS → Claim VPS
+                    </div>
+                </div>
+            </div>
+            
+            <div class="notice">
+                @everyone @here
+            </div>
+        </div>
+    </div>
+</body>
+</html>
